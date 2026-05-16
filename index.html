@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Brother's Restaurant | Premium Pure Veg Dining</title>
+    <meta name="description" content="Experience culinary excellence at 4 Brother's Restaurant near Kolte Hall, Godhani. A premium pure vegetarian restaurant blending traditional Indian flavors with modern ambiance.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3e5ab',
+                            dark: '#aa8c2c'
+                        },
+                        glass: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'marquee': 'marquee 45s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #aa8c2c; }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-panel-gold {
+            background: rgba(212, 175, 55, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-container img { transition: transform 0.7s ease; }
+        .img-zoom-container:hover img { transform: scale(1.1); }
+
+        /* Text Gradient */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #f3e5ab, #d4af37, #aa8c2c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hide elements for scroll animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Hide Scrollbar for Slider */
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Spin Wheel Transition */
+        .wheel-transition { transition: transform 4s cubic-bezier(0.1, 0.7, 0.1, 1); }
+
+        /* 3D Floating Animation */
+        @keyframes float-3d {
+            0% { transform: translateY(0px) rotateX(5deg) rotateY(-5deg); filter: drop-shadow(0 15px 15px rgba(0,0,0,0.5)); }
+            50% { transform: translateY(-20px) rotateX(-5deg) rotateY(5deg); filter: drop-shadow(0 30px 20px rgba(0,0,0,0.3)); }
+            100% { transform: translateY(0px) rotateX(5deg) rotateY(-5deg); filter: drop-shadow(0 15px 15px rgba(0,0,0,0.5)); }
+        }
+        .animate-float-3d {
+            animation: float-3d 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            will-change: transform;
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(212, 175, 55, 0.1);
+            border-top: 4px solid #d4af37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-darker antialiased selection:bg-gold selection:text-dark">
+
+    <!-- Luxury Preloader -->
+    <div id="preloader">
+        <div class="flex flex-col items-center gap-4">
+            <div class="loader-ring"></div>
+            <div class="font-serif text-gold tracking-widest uppercase text-sm animate-pulse">Preparing your table...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center">
+                        <span class="font-serif text-gold font-bold text-xl">4B</span>
+                    </div>
+                    <span class="font-serif text-xl font-bold tracking-widest text-white uppercase hidden sm:block">4 Brother's</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium hover:text-gold transition-colors tracking-wide">Story</a>
+                    <a href="#menu" class="text-sm font-medium hover:text-gold transition-colors tracking-wide">Menu</a>
+                    <a href="#ai-chef" class="text-sm font-medium hover:text-gold transition-colors tracking-wide flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3 text-gold"></i> AI Recommender</a>
+                    <a href="#gallery" class="text-sm font-medium hover:text-gold transition-colors tracking-wide">Gallery</a>
+                    <a href="#contact" class="text-sm font-medium hover:text-gold transition-colors tracking-wide">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#booking" class="bg-gold text-dark px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gold-light transition-all shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] uppercase tracking-wider">
+                        Reserve Table
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 glass-panel rounded-2xl p-4 flex flex-col space-y-4 shadow-2xl">
+            <a href="#about" class="text-center text-white hover:text-gold py-2">Story</a>
+            <a href="#menu" class="text-center text-white hover:text-gold py-2">Menu</a>
+            <a href="#contact" class="text-center text-white hover:text-gold py-2">Contact</a>
+            <a href="#ai-chef" class="text-center text-gold py-2 flex justify-center items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Recommendations</a>
+            <a href="#booking" class="bg-gold text-dark px-6 py-3 rounded-full font-bold text-center uppercase">Reserve Table</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 w-full h-full">
+            <div class="absolute inset-0 bg-gradient-to-b from-darker/80 via-dark/60 to-darker z-10"></div>
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80" alt="Premium Drink Background" class="w-full h-full object-cover opacity-70">
+        </div>
+
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto mt-20 animate-fade-in">
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <div class="h-px w-12 bg-gold"></div>
+                <span class="text-gold tracking-[0.3em] uppercase text-sm font-semibold">100% Pure Veg</span>
+                <div class="h-px w-12 bg-gold"></div>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+                Flavors of <br /> <span class="text-gradient-gold italic">Perfection</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Experience premium pure vegetarian dining under ₹500. Celebrating 9 years of exceptional taste and warm family ambiance in the heart of Godhani, Nagpur.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#menu" class="px-8 py-4 border border-gold/50 text-gold hover:bg-gold hover:text-dark rounded-full transition-all duration-300 font-medium tracking-wide backdrop-blur-sm w-full sm:w-auto">
+                    Explore Menu
+                </a>
+                <a href="#booking" class="px-8 py-4 bg-gold text-dark rounded-full transition-all duration-300 font-bold tracking-wide shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] w-full sm:w-auto hover:-translate-y-1">
+                    Book a Table
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <i data-lucide="chevron-down" class="text-gold w-8 h-8 opacity-70"></i>
+        </div>
+    </header>
+
+    <!-- Dish of the Day (Floating Highlight) -->
+    <section class="relative z-30 -mt-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal" id="dish-of-day-section">
+        <div class="glass-panel-gold rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+                <i data-lucide="award" class="w-32 h-32 text-gold"></i>
+            </div>
+            
+            <div class="w-full md:w-1/3 relative" style="perspective: 1000px;">
+                <div class="absolute -inset-4 bg-gold/20 rounded-full blur-2xl animate-pulse-slow"></div>
+                <!-- 3D Cutout Image with Float Animation -->
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dish of the Day" id="3d-cutout" class="relative z-10 w-64 h-64 mx-auto object-cover rounded-full border-4 border-gold/30 animate-float-3d transition-transform duration-300 ease-out shadow-[0_0_40px_rgba(212,175,55,0.2)] cursor-pointer">
+                <div class="absolute top-4 left-4 bg-dark text-gold text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-gold/50 z-20">Chef's Signature</div>
+            </div>
+            
+            <div class="w-full md:w-2/3">
+                <h4 class="text-gold font-serif text-2xl md:text-4xl mb-2">Signature Paneer Afghani</h4>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    Our most beloved masterpiece. Soft, fresh cottage cheese cubes marinated in a rich, creamy white gravy infused with subtle spices and aromatic herbs. Highly recommended by our patrons.
+                </p>
+                <div class="flex items-center gap-6">
+                    <span class="text-3xl font-serif text-white">₹290</span>
+                    <a href="#booking" class="flex items-center gap-2 text-gold hover:text-white transition-colors border-b border-gold pb-1">
+                        Reserve to taste <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Storytelling -->
+    <section id="about" class="py-24 bg-darker overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-px w-8 bg-gold"></div>
+                        <span class="text-gold tracking-[0.2em] uppercase text-xs font-semibold">Our Heritage</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">
+                        A sanctuary for families, <br> <span class="text-gray-500 italic">rooted in tradition.</span>
+                    </h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed font-light">
+                        Located near Kolte Hall in the vibrant heart of Godhani, Nagpur, 4 Brother's Restaurant is a cherished culinary destination. We have dedicated ourselves to offering the finest pure vegetarian dining experience, combining a premium aesthetic with genuinely affordable pricing.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed font-light">
+                        Whether you are craving authentic North Indian curries or sizzling Indo-Chinese starters, our menu caters to all. With a spacious party lawn accommodating up to 90 guests, we are the perfect venue for your small celebrations and grand family dinners alike.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 border-t border-white/10 pt-8">
+                        <div>
+                            <p class="text-4xl font-serif text-gold mb-2">9</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">Years in Business</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-serif text-gold mb-2">4.0</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">358+ Ratings</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-serif text-gold mb-2">100%</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">Pure Veg</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="img-zoom-container rounded-2xl h-80 mt-12 shadow-2xl border border-white/5">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Food" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-container rounded-2xl h-80 shadow-2xl border border-white/5">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant Ambiance" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute -inset-4 bg-gold/10 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Amenities / Additional Info Section -->
+    <section class="py-16 bg-dark border-y border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h4 class="text-gold font-bold tracking-widest uppercase mb-2 text-sm">Experience</h4>
+                <h2 class="text-3xl font-serif text-white">Beyond the Plate</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/30 mb-4 group hover:border-gold transition-colors shadow-lg">
+                        <i data-lucide="car" class="w-8 h-8 text-gold group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-lg mb-2">Ample Parking</h4>
+                    <p class="text-sm text-gray-500">Convenient and secure parking space for all our dining guests.</p>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/30 mb-4 group hover:border-gold transition-colors shadow-lg">
+                        <i data-lucide="tent" class="w-8 h-8 text-gold group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-lg mb-2">Party Lawn</h4>
+                    <p class="text-sm text-gray-500">Spacious outdoor lawn perfectly accommodating up to 90 guests.</p>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/30 mb-4 group hover:border-gold transition-colors shadow-lg">
+                        <i data-lucide="clock" class="w-8 h-8 text-gold group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-lg mb-2">Fast Service</h4>
+                    <p class="text-sm text-gray-500">Prompt and courteous staff ensuring your food arrives hot and fresh.</p>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 400ms;">
+                    <div class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/30 mb-4 group hover:border-gold transition-colors shadow-lg">
+                        <i data-lucide="party-popper" class="w-8 h-8 text-gold group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <h4 class="text-white font-serif text-lg mb-2">Banquet Hall</h4>
+                    <p class="text-sm text-gray-500">Elegant indoor setups for your birthdays and special anniversaries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immersive Video Experience Section -->
+    <section class="relative py-32 overflow-hidden bg-darker border-t border-white/5 reveal">
+        <!-- Video Background -->
+        <div class="absolute inset-0 w-full h-full">
+            <div class="absolute inset-0 bg-gradient-to-b from-darker/90 via-darker/60 to-darker/90 z-10"></div>
+            <!-- High-quality ambient restaurant cooking video -->
+            <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-60 scale-105 pointer-events-none">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-cooking-a-delicious-meal-in-a-pan-43093-large.mp4" type="video/mp4">
+            </video>
+        </div>
+        
+        <div class="relative z-20 max-w-4xl mx-auto px-4 text-center">
+            <div class="w-20 h-20 mx-auto bg-gold/20 backdrop-blur-md rounded-full flex items-center justify-center border border-gold/50 mb-8 cursor-pointer hover:scale-110 hover:bg-gold/40 transition-all duration-300 group shadow-[0_0_30px_rgba(212,175,55,0.3)]">
+                <i data-lucide="play" class="w-8 h-8 text-gold ml-1 group-hover:text-white transition-colors"></i>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-serif text-white mb-6 drop-shadow-lg">Experience the Ambiance</h2>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">Immerse yourself in a multi-sensory dining journey where every detail is meticulously crafted. From the sizzle of the pan to the warm glow of our dining hall, witness the passion behind every plate.</p>
+        </div>
+    </section>
+
+    <!-- AI Chef Recommendation Section (Unique Feature) -->
+    <section id="ai-chef" class="py-20 relative border-y border-white/5">
+        <!-- Abstract background -->
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-darker via-dark to-darker"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <i data-lucide="brain-circuit" class="w-12 h-12 text-gold mx-auto mb-4 animate-pulse"></i>
+            <h2 class="text-3xl md:text-5xl font-serif text-white mb-4">4 Brother's <span class="text-gradient-gold">AI Recommender</span></h2>
+            <p class="text-gray-400 mb-10 max-w-2xl mx-auto">Not sure what to order? Tell us your current craving or mood, and our smart system will curate the perfect pure veg pairing for your palate.</p>
+            
+            <!-- Interactive Mood Selector -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="mood-buttons">
+                <button class="glass-panel px-6 py-3 rounded-full text-white hover:border-gold hover:text-gold transition-all" data-mood="adventurous">Spicy & Adventurous 🌶️</button>
+                <button class="glass-panel px-6 py-3 rounded-full text-white hover:border-gold hover:text-gold transition-all" data-mood="comforting">Homestyle Comfort 🍲</button>
+                <button class="glass-panel px-6 py-3 rounded-full text-white hover:border-gold hover:text-gold transition-all" data-mood="light">Light & Soup 🥣</button>
+                <button class="glass-panel px-6 py-3 rounded-full text-white hover:border-gold hover:text-gold transition-all" data-mood="indulgent">Rich & Indulgent 🧀</button>
+            </div>
+
+            <!-- Recommendation Result Card -->
+            <div id="ai-result" class="hidden glass-panel-gold rounded-3xl p-8 max-w-3xl mx-auto text-left transform transition-all duration-500 opacity-0 translate-y-4">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2">
+                        <img id="ai-img" src="" alt="Recommended Dish" class="w-full h-48 object-cover rounded-xl shadow-lg border border-gold/20">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-bold text-gold tracking-widest uppercase mb-2 block">Perfect Match Found</span>
+                        <h3 id="ai-title" class="text-2xl font-serif text-white mb-2"></h3>
+                        <p id="ai-desc" class="text-sm text-gray-400 mb-4"></p>
+                        <div class="flex items-center gap-4 border-t border-white/10 pt-4 mt-2">
+                            <i data-lucide="coffee" class="w-5 h-5 text-gold"></i>
+                            <span id="ai-pairing" class="text-sm text-gray-300 italic"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-gold font-bold tracking-widest uppercase mb-2 text-sm">Inexpensive & Delicious</h4>
+                <h2 class="text-4xl md:text-5xl font-serif text-white mb-6">Our Pure Veg Menu (Below ₹500)</h2>
+                
+                <!-- Menu Filters -->
+                <div class="flex flex-col items-center gap-6">
+                    <!-- Category Tabs -->
+                    <div class="flex flex-wrap justify-center gap-2 md:gap-4 glass-panel p-1 rounded-full inline-flex">
+                        <button class="category-btn active px-6 py-2 rounded-full text-sm font-medium transition-colors bg-gold text-dark" data-category="all">All</button>
+                        <button class="category-btn px-6 py-2 rounded-full text-sm font-medium transition-colors text-white hover:text-gold" data-category="starters">Starters & Soups</button>
+                        <button class="category-btn px-6 py-2 rounded-full text-sm font-medium transition-colors text-white hover:text-gold" data-category="mains">Main Course</button>
+                        <button class="category-btn px-6 py-2 rounded-full text-sm font-medium transition-colors text-white hover:text-gold" data-category="noodles">Rice & Noodles</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Items dynamically injected via JS -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#booking" class="text-gold border-b border-gold pb-1 hover:text-white transition-colors inline-flex items-center gap-2">
+                    Request Full Menu on WhatsApp <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Booking & Reservation Form -->
+    <section id="booking" class="py-24 relative overflow-hidden">
+        <!-- Parallax Background Image -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-fixed bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-darker/90 backdrop-blur-sm"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-gold/20 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-serif text-white mb-2">Reserve Your Table</h2>
+                    <p class="text-gray-400">Seamlessly book via WhatsApp. Perfect for family dinners and lawn parties.</p>
+                </div>
+
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Full Name</label>
+                            <input type="text" id="b-name" required class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Phone Number</label>
+                            <input type="tel" id="b-phone" required class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="10-digit number">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Date</label>
+                            <input type="date" id="b-date" required class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors appearance-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Time</label>
+                            <select id="b-time" required class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors appearance-none">
+                                <option value="" disabled selected>Select Time</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                                <option value="19:00">07:00 PM</option>
+                                <option value="20:00">08:00 PM</option>
+                                <option value="21:00">09:00 PM</option>
+                                <option value="22:00">10:00 PM</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Number of Guests</label>
+                            <input type="number" id="b-guests" min="1" max="90" required class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="2">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gold mb-2">Special Requests</label>
+                            <input type="text" id="b-notes" class="w-full bg-dark/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="Banquet booking, birthday...">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-lg transition-all flex justify-center items-center gap-2 shadow-lg hover:shadow-green-500/20">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Book via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-24 bg-darker overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h4 class="text-gold font-bold tracking-widest uppercase mb-2 text-sm">Customer Reviews</h4>
+            <h2 class="text-4xl font-serif text-white mb-12">What Nagpur Says About Us</h2>
+            
+            <!-- Slider Container -->
+            <div class="relative w-full">
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 hide-scrollbar cursor-grab active:cursor-grabbing">
+                    <!-- Review 1 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[400px] glass-panel p-8 rounded-2xl relative text-left">
+                        <i data-lucide="quote" class="absolute top-4 right-4 w-10 h-10 text-white/5"></i>
+                        <div class="flex gap-1 mb-4 text-gold">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6">"Pure vegetarian restaurant. Ambience is good and atmosphere at evening is beautiful. Pocket friendly food menu. Perfect for family who prefer pure veg restaurant."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-serif">RI</div>
+                            <div>
+                                <p class="text-white text-sm font-bold">Rahul I.</p>
+                                <p class="text-xs text-gold">Local Guide</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[400px] glass-panel-gold border-gold/30 p-8 rounded-2xl relative text-left transform md:-translate-y-4">
+                        <i data-lucide="quote" class="absolute top-4 right-4 w-10 h-10 text-white/5"></i>
+                        <div class="flex gap-1 mb-4 text-gold">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6">"It was awesome food. I ordered the Paneer Afghani, its taste was good and hygienic. The service was also good. Great for small family celebrations like birthday parties!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-serif">PS</div>
+                            <div>
+                                <p class="text-white text-sm font-bold">Pradnya S.</p>
+                                <p class="text-xs text-gold">Happy Diner</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[400px] glass-panel p-8 rounded-2xl relative text-left">
+                        <i data-lucide="quote" class="absolute top-4 right-4 w-10 h-10 text-white/5"></i>
+                        <div class="flex gap-1 mb-4 text-gold">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6">"101% Pure veg foods & fast food restaurant. Ground services staff provided best service with fast order completion... all facilities best in budget price."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-serif">SB</div>
+                            <div>
+                                <p class="text-white text-sm font-bold">Shantaram B.</p>
+                                <p class="text-xs text-gold">Frequent Visitor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Hint -->
+                <div class="mt-6 flex justify-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-gold"></div>
+                    <div class="w-2 h-2 rounded-full bg-white/20"></div>
+                    <div class="w-2 h-2 rounded-full bg-white/20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram-Style Image Gallery -->
+    <section id="gallery" class="bg-darker py-32 border-t border-white/5 overflow-hidden reveal relative">
+        <!-- Background Accents -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[200px] bg-gold/5 blur-[120px] pointer-events-none z-0"></div>
+
+        <div class="text-center mb-16 relative z-10">
+            <h4 class="text-gold font-bold tracking-[0.3em] uppercase mb-4 text-[10px]">Follow Our Journey</h4>
+            <a href="#" class="text-4xl md:text-6xl font-serif text-white hover:text-gold transition-colors inline-flex items-center gap-4 hover-target drop-shadow-lg">
+                <i data-lucide="instagram" class="w-10 h-10 md:w-12 md:h-12"></i> @4BrothersNagpur
+            </a>
+            <p class="text-gray-500 font-light mt-4 text-sm tracking-widest uppercase">Experience our culinary art in 3D</p>
+        </div>
+        
+        <!-- Infinite Scrolling 3D Marquee Gallery -->
+        <div class="relative w-full group/marquee py-12" style="perspective: 1500px;">
+            <!-- Fade edges -->
+            <div class="absolute left-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-r from-darker to-transparent z-20 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-l from-darker to-transparent z-20 pointer-events-none"></div>
+            
+            <div class="flex animate-marquee group-hover/marquee:[animation-play-state:paused] w-max items-center" style="transform-style: preserve-3d;">
+                
+                <!-- SET 1 -->
+                <div class="flex shrink-0 items-center gap-8 px-4">
+                    <!-- 3D Cutout Plate 1 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80" alt="Indian Thali" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Cinematic Framed Post -->
+                    <div class="relative group w-64 md:w-[350px] h-[450px] rounded-[2.5rem] overflow-hidden cursor-pointer hover-target shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-4 hover:rotate-2 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80')">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Paneer Dish" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darker/90 via-darker/20 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                            <div class="flex items-center gap-3 text-white font-bold text-xl"><i data-lucide="heart" class="w-7 h-7 fill-current text-gold"></i> 856</div>
+                            <p class="text-gray-300 text-sm mt-2 font-light">The perfect Paneer Afghani.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Cutout Plate 2 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group" style="animation-delay: -2.5s;">
+                            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=600&q=80" alt="Biryani/Rice" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Cinematic Framed Post -->
+                    <div class="relative group w-64 md:w-[350px] h-[450px] rounded-[2.5rem] overflow-hidden cursor-pointer hover-target shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-4 hover:-rotate-2 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80')">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80" alt="Gourmet Plating" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darker/90 via-darker/20 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                            <div class="flex items-center gap-3 text-white font-bold text-xl"><i data-lucide="heart" class="w-7 h-7 fill-current text-gold"></i> 1.8k</div>
+                            <p class="text-gray-300 text-sm mt-2 font-light">Culinary art in motion.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3D Cutout Plate 3 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group" style="animation-delay: -5s;">
+                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" alt="Dal" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SET 2 (Duplicate for Seamless Loop) -->
+                <div class="flex shrink-0 items-center gap-8 px-4">
+                    <!-- 3D Cutout Plate 1 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80" alt="Indian Thali" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Cinematic Framed Post -->
+                    <div class="relative group w-64 md:w-[350px] h-[450px] rounded-[2.5rem] overflow-hidden cursor-pointer hover-target shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-4 hover:rotate-2 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80')">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Paneer Dish" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darker/90 via-darker/20 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                            <div class="flex items-center gap-3 text-white font-bold text-xl"><i data-lucide="heart" class="w-7 h-7 fill-current text-gold"></i> 856</div>
+                            <p class="text-gray-300 text-sm mt-2 font-light">The perfect Paneer Afghani.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Cutout Plate 2 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group" style="animation-delay: -2.5s;">
+                            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=600&q=80" alt="Biryani/Rice" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Cinematic Framed Post -->
+                    <div class="relative group w-64 md:w-[350px] h-[450px] rounded-[2.5rem] overflow-hidden cursor-pointer hover-target shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-4 hover:-rotate-2 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80')">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80" alt="Gourmet Plating" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darker/90 via-darker/20 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                            <div class="flex items-center gap-3 text-white font-bold text-xl"><i data-lucide="heart" class="w-7 h-7 fill-current text-gold"></i> 1.8k</div>
+                            <p class="text-gray-300 text-sm mt-2 font-light">Culinary art in motion.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3D Cutout Plate 3 (Floating) -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 shrink-0 cursor-pointer hover-target mx-4" style="perspective: 1000px;" onclick="openLightbox('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=80')">
+                        <div class="w-full h-full rounded-full border-4 border-gold/30 shadow-[0_40px_60px_rgba(0,0,0,0.9)] overflow-hidden animate-float-3d group" style="animation-delay: -5s;">
+                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" alt="Dal" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-darker/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
+                                <div class="text-center">
+                                    <i data-lucide="maximize-2" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+                                    <span class="text-white text-xs font-bold uppercase tracking-[0.2em]">View Plate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section with Map -->
+    <section id="contact" class="py-24 bg-dark relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <h4 class="text-gold font-bold tracking-widest uppercase mb-2 text-sm">Get in Touch</h4>
+                <h2 class="text-4xl font-serif text-white mb-6">Location & Contact</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                <!-- Contact Form -->
+                <div class="glass-panel p-8 rounded-2xl h-full flex flex-col justify-center">
+                    <h3 class="text-2xl font-serif text-white mb-2">Send us a message</h3>
+                    <p class="text-gray-400 mb-8 text-sm">Have an inquiry for banquet booking or special request? We'd love to hear from you.</p>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <input type="text" required class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <input type="email" required class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="Your Email">
+                        </div>
+                        <div>
+                            <textarea required rows="4" class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold transition-colors placeholder-gray-600" placeholder="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold hover:bg-gold-light text-dark font-bold py-4 rounded-lg transition-all shadow-lg hover:shadow-gold/20 flex justify-center items-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <!-- Google Map (Nagpur Embed) -->
+                <div class="rounded-2xl overflow-hidden glass-panel p-2 h-[400px] lg:h-auto min-h-[400px]">
+                    <!-- CSS filter inverts colors to beautifully match the luxury dark theme -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119028.9169608151!2d79.00693524317135!3d21.161085876359218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c0a5a31faf13%3A0x19b37d06d0bb3e2b!2sNagpur%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1714881001001!5m2!1sen!2sin" width="100%" height="100%" style="border:0; border-radius: 0.75rem; filter: invert(90%) hue-rotate(180deg) contrast(100%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Spin Wheel Button -->
+    <button onclick="toggleWheelModal()" class="fixed bottom-6 right-6 z-40 bg-gold text-dark p-4 rounded-full shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.7)] hover:scale-110 transition-all duration-300 group flex items-center gap-2 overflow-hidden">
+        <i data-lucide="gift" class="w-6 h-6 animate-pulse"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 font-bold uppercase tracking-wider text-sm">Offers</span>
+    </button>
+
+    <!-- Spin Wheel Modal -->
+    <div id="wheel-modal" class="fixed inset-0 z-[110] bg-darker/95 backdrop-blur-sm hidden flex-col justify-center items-center opacity-0 transition-opacity duration-300">
+        <button onclick="toggleWheelModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gold transition-colors z-[111]">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        
+        <div class="relative w-full max-w-md px-4 flex flex-col items-center text-center">
+            <h2 class="text-3xl font-serif text-white mb-2">Spin & <span class="text-gradient-gold">Win</span></h2>
+            <p class="text-gray-400 mb-8 text-sm">Try your luck for exclusive discounts and complimentary delicacies.</p>
+            
+            <!-- Wheel Container -->
+            <div class="relative w-full max-w-[320px] aspect-square mb-8">
+                <!-- Pointer -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 text-white drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="#d4af37" stroke="#aa8c2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 22 4 8 20 8 12 22"></polygon>
+                    </svg>
+                </div>
+                
+                <!-- Canvas -->
+                <canvas id="spin-canvas" width="600" height="600" class="w-full h-full rounded-full border-[6px] border-gold shadow-[0_0_40px_rgba(212,175,55,0.3)] wheel-transition"></canvas>
+            </div>
+            
+            <button id="spin-btn" onclick="spinWheel()" class="bg-gold hover:bg-gold-light text-dark px-10 py-3 rounded-full font-bold uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                Spin Now
+            </button>
+            
+            <div id="wheel-result" class="mt-6 min-h-[60px] flex items-center justify-center">
+                <!-- Result gets injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-darker/95 backdrop-blur-sm hidden flex-col justify-center items-center opacity-0 transition-opacity duration-300">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-gray-400 hover:text-gold transition-colors z-[101]">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <div class="relative w-full max-w-5xl px-4 flex justify-center items-center h-full">
+            <img id="lightbox-img" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300 border border-white/10">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-darker pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-full border border-gold flex items-center justify-center">
+                            <span class="font-serif text-gold font-bold text-lg">4B</span>
+                        </div>
+                        <span class="font-serif text-xl font-bold tracking-widest text-white uppercase">4 Brother's</span>
+                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-6">Redefining pure vegetarian dining with exceptional flavors, family-friendly ambiance, and affordable prices.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:text-gold hover:border-gold transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:text-gold hover:border-gold transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-6">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sm text-gray-500 hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sm text-gray-500 hover:text-gold transition-colors">Our Story</a></li>
+                        <li><a href="#menu" class="text-sm text-gray-500 hover:text-gold transition-colors">Menus</a></li>
+                        <li><a href="#booking" class="text-sm text-gray-500 hover:text-gold transition-colors">Banquet & Lawn</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-6">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-gray-500">Ward 1, Diware Layout, Godhani Road, Near Kolte Hall, Nagpur - 441111</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span class="text-sm text-gray-500">+91 88884 85045</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-6">Hours</h4>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-sm">
+                            <span class="text-gray-500">Mon - Sun:</span>
+                            <span class="text-white">4:45 PM - 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between text-sm mt-4 pt-4 border-t border-white/10">
+                            <span class="text-gray-500">Takeaway:</span>
+                            <span class="text-white">Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-600">&copy; 2026 4 Brother's Restaurant. Based on Justdial Information.</p>
+                <div class="flex gap-4 text-xs text-gray-600">
+                    <a href="https://www.justdial.com/Nagpur/4-Brothers-Restaurant-Near-Kolte-Hall-Godhani/0712PX712-X712-190423190040-R8S8_BZDET" target="_blank" class="hover:text-gold transition-colors">View Justdial Listing</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Remove Preloader on window load
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 500); // 500ms delay for visual effect
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. Scroll Animations (Reveal on Scroll)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealFunc = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealFunc);
+        revealFunc(); // Trigger on load
+
+        // 2. Navbar Glass Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-darker/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-darker/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+            }
+        });
+
+        // 3. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+
+        // Menu Logic
+        const menuItems = [
+            { id: 1, category: 'starters', name: 'Paneer Tikka', desc: 'Tandoor roasted cottage cheese.', price: '₹240', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=80', ingredients: ['Cottage Cheese', 'Yogurt', 'Kashmiri Chili'] },
+            { id: 2, category: 'starters', name: 'Crispy Veg', desc: 'Veggies crisp in sweet & spicy sauce.', price: '₹190', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80', ingredients: ['Baby Corn', 'Bell Peppers', 'Soy Glaze'] },
+            { id: 4, category: 'mains', name: 'Paneer Afghani', desc: 'Rich, creamy paneer delicacy.', price: '₹290', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80', ingredients: ['Soft Paneer', 'Cashew Paste', 'Cream'] },
+            { id: 5, category: 'mains', name: '4 Brothers Dal', desc: 'Signature rich homestyle dal.', price: '₹210', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80', ingredients: ['Black Lentils', 'Butter', 'Tomato Puree'] },
+            { id: 6, category: 'mains', name: 'Aloo Gobi Matar', desc: 'Dry curry of potatoes & cauliflower.', price: '₹160', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=80', ingredients: ['Cauliflower', 'Potatoes', 'Turmeric'] },
+            { id: 7, category: 'mains', name: 'Stuffed Veg Naan', desc: 'Soft, fresh tandoori bread loaded with savory vegetable stuffing.', price: '₹90', img: 'https://images.unsplash.com/photo-1565557613262-ba9158c56784?auto=format&fit=crop&w=400&q=80', ingredients: ['Wheat Flour', 'Mixed Veggies', 'Butter'] },
+            { id: 9, category: 'noodles', name: 'Hakka Noodles', desc: 'Wok-tossed Indo-Chinese noodles.', price: '₹125', img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80', ingredients: ['Wheat Noodles', 'Cabbage', 'Soy Sauce'] },
+        ];
+
+        const grid = document.getElementById('menu-grid');
+        const catBtns = document.querySelectorAll('.category-btn');
+
+        let currentCat = 'all';
+
+        function renderMenu() {
+            grid.innerHTML = '';
+            const filtered = menuItems.filter(item => {
+                return currentCat === 'all' || item.category === currentCat;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">No items match your selected filters.</div>`;
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                // Add staggered animation delay
+                const delay = index * 100;
+                const card = `
+                    <div class="glass-panel rounded-2xl overflow-hidden group hover:border-gold/50 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500 transform hover:-translate-y-2 cursor-pointer opacity-0 animate-fade-in" style="animation-delay: ${delay}ms; animation-fill-mode: forwards;">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="absolute top-3 right-3 z-10 w-4 h-4 rounded-sm border-2 border-green-500 flex justify-center items-center bg-dark/50 backdrop-blur-sm">
+                                <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            </div>
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl text-white">${item.name}</h3>
+                                <span class="text-gold font-serif font-bold">${item.price}</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Filter Listeners
+        catBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                catBtns.forEach(b => {
+                    b.classList.remove('bg-gold', 'text-dark');
+                    b.classList.add('text-white');
+                });
+                e.target.classList.remove('text-white');
+                e.target.classList.add('bg-gold', 'text-dark');
+                currentCat = e.target.dataset.category;
+                renderMenu();
+            });
+        });
+
+        renderMenu(); // Init menu
+
+        // 5. AI Chef Simulation (Veg Focused)
+        const moodData = {
+            'adventurous': { title: 'Spicy Veg Manchurian & Noodles', desc: 'A daring, spicy, and tangy Indo-Chinese combination featuring crunchy vegetable balls and wok-tossed noodles.', img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80', pairing: 'Pair with: Fresh Lime Soda' },
+            'comforting': { title: '4 Brothers Signature Dal & Rice', desc: 'The ultimate comfort food. Slow-cooked, rich and creamy dal served with steaming hot, fragrant basmati rice.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80', pairing: 'Pair with: Sweet Lassi' },
+            'light': { title: 'Hot & Sour Manchow Soup', desc: 'A perfect light starter. A dark brown Chinese soup prepared with various vegetables, thickened with broth and corn flour.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80', pairing: 'Pair with: Mint Mojito Mocktail' },
+            'indulgent': { title: 'Paneer Afghani with Garlic Naan', desc: 'Our most luxurious offering. Fresh cottage cheese cubes in a rich, buttery white gravy scooped up with freshly baked garlic naan.', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80', pairing: 'Pair with: Rose Falooda' }
+        };
+
+        const moodBtns = document.querySelectorAll('#mood-buttons button');
+        const resultCard = document.getElementById('ai-result');
+
+        moodBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Reset buttons
+                moodBtns.forEach(b => b.classList.remove('border-gold', 'text-gold'));
+                e.target.classList.add('border-gold', 'text-gold');
+                
+                // Hide card temporarily for animation
+                resultCard.style.opacity = '0';
+                resultCard.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    const mood = e.target.dataset.mood;
+                    const data = moodData[mood];
+                    
+                    document.getElementById('ai-title').innerText = data.title;
+                    document.getElementById('ai-desc').innerText = data.desc;
+                    document.getElementById('ai-pairing').innerText = data.pairing;
+                    document.getElementById('ai-img').src = data.img;
+                    
+                    resultCard.classList.remove('hidden');
+                    
+                    // Trigger reflow
+                    void resultCard.offsetWidth;
+                    
+                    resultCard.style.opacity = '1';
+                    resultCard.style.transform = 'translateY(0)';
+                }, 300);
+            });
+        });
+
+        // 6. Booking Form Validation & Submission
+        const dateInput = document.getElementById('b-date');
+        if (dateInput) {
+            // Set minimum date to today to prevent past bookings
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('b-name').value;
+            const phone = document.getElementById('b-phone').value;
+            const date = document.getElementById('b-date').value;
+            const time = document.getElementById('b-time').value;
+            const guests = document.getElementById('b-guests').value;
+            const notes = document.getElementById('b-notes').value;
+
+            // Extra Validation Logic
+            if (new Date(date) < new Date(new Date().toDateString())) {
+                alert("Please select a valid future date for your reservation.");
+                return;
+            }
+            if (phone.length < 10) {
+                alert("Please enter a valid phone number.");
+                return;
+            }
+
+            // 4 Brother's WhatsApp Number
+            const waNumber = '918888485045'; 
+            
+            const text = `*New Reservation Request - 4 Brother's Restaurant*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Date:* ${date}%0A*Time:* ${time}%0A*Guests:* ${guests}%0A*Notes:* ${notes || 'None'}%0A%0APlease confirm availability.`;
+            
+            window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+        });
+
+        // 7. Contact Form Handler
+        const contactForm = document.getElementById('contact-form');
+        if(contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simple UI feedback for demonstration
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i> Sent Successfully';
+                btn.classList.add('bg-green-500', 'text-white');
+                btn.classList.remove('bg-gold', 'text-dark');
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-500', 'text-white');
+                    btn.classList.add('bg-gold', 'text-dark');
+                    contactForm.reset();
+                    lucide.createIcons();
+                }, 3000);
+            });
+        }
+
+        // 8. Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        window.openLightbox = function(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            
+            // Small delay to allow display block to apply before transitioning opacity
+            requestAnimationFrame(() => {
+                lightbox.classList.remove('opacity-0');
+                lightboxImg.classList.remove('scale-95');
+                lightboxImg.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        };
+
+        window.closeLightbox = function() {
+            lightbox.classList.add('opacity-0');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                lightboxImg.src = '';
+            }, 300);
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        };
+
+        // Close on clicking outside image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.closest('button')) {
+                closeLightbox();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        // 9. Gamified Spin Wheel Logic
+        const wheelModal = document.getElementById('wheel-modal');
+        const spinCanvas = document.getElementById('spin-canvas');
+        const wheelResult = document.getElementById('wheel-result');
+        const spinBtn = document.getElementById('spin-btn');
+        let isSpinning = false;
+        let currentWheelRotation = 0;
+        let hasSpun = false;
+
+        const wheelSegments = [
+            { text: '10% OFF', color: '#0a0a0a' },
+            { text: 'FREE STARTER', color: '#1a1a1a' },
+            { text: 'NO LUCK', color: '#0a0a0a' },
+            { text: '15% OFF', color: '#1a1a1a' },
+            { text: 'FREE DESSERT', color: '#0a0a0a' },
+            { text: '20% OFF', color: '#1a1a1a' }
+        ];
+
+        function drawWheel() {
+            if(!spinCanvas) return;
+            const ctx = spinCanvas.getContext('2d');
+            const centerX = spinCanvas.width / 2;
+            const centerY = spinCanvas.height / 2;
+            const radius = centerX;
+            const arc = (2 * Math.PI) / wheelSegments.length;
+
+            ctx.clearRect(0, 0, spinCanvas.width, spinCanvas.height);
+            ctx.font = 'bold 36px "Plus Jakarta Sans"';
+            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'right';
+
+            wheelSegments.forEach((segment, i) => {
+                const angle = i * arc;
+                // Draw Segment
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, angle, angle + arc, false);
+                ctx.lineTo(centerX, centerY);
+                ctx.fillStyle = segment.color;
+                ctx.fill();
+                
+                // Add Gold Border to segment
+                ctx.save();
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                ctx.restore();
+
+                // Draw Text
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle + arc / 2);
+                ctx.fillStyle = '#d4af37';
+                // Move text towards outer edge
+                ctx.fillText(segment.text, radius - 40, 0);
+                ctx.restore();
+            });
+        }
+
+        // Initial draw
+        drawWheel();
+
+        window.toggleWheelModal = function() {
+            if(wheelModal.classList.contains('hidden')) {
+                wheelModal.classList.remove('hidden');
+                wheelModal.classList.add('flex');
+                requestAnimationFrame(() => wheelModal.classList.remove('opacity-0'));
+                document.body.style.overflow = 'hidden';
+                if(!hasSpun) {
+                    wheelResult.innerHTML = '';
+                    spinBtn.innerText = 'Spin Now';
+                    spinBtn.disabled = false;
+                }
+            } else {
+                wheelModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    wheelModal.classList.add('hidden');
+                    wheelModal.classList.remove('flex');
+                }, 300);
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        window.spinWheel = function() {
+            if (isSpinning || hasSpun) return;
+            isSpinning = true;
+            hasSpun = true;
+            spinBtn.innerText = 'Spinning...';
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            wheelResult.innerHTML = '';
+
+            // Calculate Random Winner
+            const winnerIndex = Math.floor(Math.random() * wheelSegments.length);
+            const segmentAngle = 360 / wheelSegments.length;
+            
+            // The pointer is at the top (270 degrees in canvas logic)
+            // Calculate rotation needed to align the center of the winning segment with the top pointer
+            const segmentCenterAngle = (winnerIndex * segmentAngle) + (segmentAngle / 2);
+            let targetDegree = 270 - segmentCenterAngle;
+            if (targetDegree < 0) targetDegree += 360;
+
+            // Add 5 extra full spins for dramatic effect
+            const spins = 5 * 360;
+            // Normalize current rotation to keep it additive
+            const normalizedCurrent = currentWheelRotation % 360;
+            const rotationToAdd = spins + targetDegree - normalizedCurrent;
+            
+            currentWheelRotation += rotationToAdd;
+            spinCanvas.style.transform = `rotate(${currentWheelRotation}deg)`;
+
+            // Wait for transition to complete
+            setTimeout(() => {
+                isSpinning = false;
+                spinBtn.innerText = 'Redeemed';
+                
+                const winner = wheelSegments[winnerIndex];
+                if(winner.text === 'NO LUCK') {
+                    wheelResult.innerHTML = `<div class="animate-fade-in"><span class="text-white text-xl font-serif">Better luck next time!</span><br><span class="text-sm text-gray-400">Enjoy the rest of our inexpensive menu.</span></div>`;
+                } else {
+                    wheelResult.innerHTML = `<div class="animate-fade-in"><span class="text-gold text-2xl font-serif font-bold">You Won: ${winner.text}!</span><br><span class="text-sm text-gray-300">Screenshot this screen and show your server.</span></div>`;
+                }
+            }, 4000); // Matches the 4s CSS transition duration
+        };
+
+        // 10. Interactive 3D Image Tracking
+        const container3D = document.getElementById('dish-of-day-section');
+        const cutout3D = document.getElementById('3d-cutout');
+        
+        if(container3D && cutout3D) {
+            container3D.addEventListener('mousemove', (e) => {
+                // Temporarily disable the CSS animation so JS can take over transform
+                cutout3D.style.animation = 'none';
+                
+                // Calculate position relative to container
+                const rect = container3D.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+                
+                // Calculate rotation (inverted for natural tilt)
+                const rotateX = -(y / 20);
+                const rotateY = (x / 20);
+                
+                cutout3D.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+
+            container3D.addEventListener('mouseleave', () => {
+                // Reset to default JS transform before resuming CSS animation
+                cutout3D.style.transform = `translateY(0px) rotateX(0deg) rotateY(0deg) scale(1)`;
+                
+                // Resume the floating CSS animation
+                setTimeout(() => {
+                    cutout3D.style.animation = 'float-3d 6s ease-in-out infinite';
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>
